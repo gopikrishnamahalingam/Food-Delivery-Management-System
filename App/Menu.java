@@ -13,6 +13,11 @@ public class Menu {
     Scanner sc = new Scanner(System.in);
     CustomExceptions customExceptions = new CustomExceptions();
 
+    Menu() {
+        // loginMenu();
+        foodMenu();
+    }
+
     void loginMenu() {
         while (true) {
 
@@ -33,7 +38,7 @@ public class Menu {
                     } else {
                         throw customExceptions.new InvalidCredentialsException("Invalid Username or Password");
                     }
-                } else if (choice == 'n'){
+                } else if (choice == 'n') {
                     System.out.println("\nEnter your details: ");
                     System.out.print("Enter name: ");
                     String name = sc.nextLine();
@@ -76,13 +81,32 @@ public class Menu {
                     Customer.add(customer);
                     System.out.println("Added succesfully");
                     // Return
-                }
-                else{
+                } else {
                     System.out.println("Enter a valid operation!");
                 }
             } catch (CustomExceptions.InvalidCredentialsException ice) {
                 System.out.println(ice.getLocalizedMessage());
             }
         }
+    }
+
+    void foodMenu() {
+        System.out.println("The Indian Restaurant ~~~~");
+        System.out.println(" --------------- MENU --------------- ");
+        System.out.printf("%-5s %-25s %-6s%n", "No.", "Food Item", "Price");
+        TheIndianRestaurant theIndianRestaurant = new TheIndianRestaurant();
+        theIndianRestaurant.createPredefinedMenu();
+        TheIndianRestaurant.TheIndianRestaurantMenu.forEach(foodItem -> {
+            System.out.printf("%-5d %-25s ₹%6.2f%n", foodItem.id, foodItem.name, foodItem.price);
+        });
+        // Another method
+        // for(int i=0; i<TheIndianRestaurant.TheIndianRestaurantMenu.size(); i++){
+        // FoodItem foodItem = TheIndianRestaurant.TheIndianRestaurantMenu.get(i);
+        // System.out.printf("%-5d %-25s
+        // ₹%6.2f%n",foodItem.id,foodItem.name,foodItem.price);
+        // }
+
+
+
     }
 }
