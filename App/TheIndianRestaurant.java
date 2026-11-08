@@ -1,9 +1,9 @@
 package App;
 
-import java.util.LinkedList;
+import java.util.ArrayList;
 
 public class TheIndianRestaurant {
-    public static LinkedList<FoodItem> TheIndianRestaurantMenu = new LinkedList<>();
+    public static ArrayList<FoodItem> TheIndianRestaurantMenu = new ArrayList<>();
     void addFoodItem(FoodItem foodItem){
         TheIndianRestaurantMenu.add(foodItem);
     }

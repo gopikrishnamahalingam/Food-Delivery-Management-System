@@ -1,0 +1,21 @@
+package App;
+
+public class OrderedFoodItems {
+    int id;
+    String name;
+    double price;
+    int quantiity;
+    
+    OrderedFoodItems(int id, String name, double price, int quantiity){
+        this.id = id;
+        this.name = name;
+        this.price = price;
+        this.quantiity = quantiity;
+    }
+    OrderedFoodItems(FoodItem foodItem, int quantiity){
+        this.id = foodItem.id;
+        this.name = foodItem.name;
+        this.price = foodItem.price;
+        this.quantiity = quantiity;
+    }
+}

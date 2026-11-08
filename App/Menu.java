@@ -1,5 +1,6 @@
 package App;
 
+import java.util.Arrays;
 import java.util.Scanner;
 
 import App.CustomExceptions.CustomExceptions;
@@ -97,7 +98,7 @@ public class Menu {
         TheIndianRestaurant theIndianRestaurant = new TheIndianRestaurant();
         theIndianRestaurant.createPredefinedMenu();
         TheIndianRestaurant.TheIndianRestaurantMenu.forEach(foodItem -> {
-            System.out.printf("%-5d %-25s ₹%6.2f%n", foodItem.id, foodItem.name, foodItem.price);
+            System.out.printf("%-5d %-25s %6s%n", foodItem.id, foodItem.name, "₹"+foodItem.price);
         });
         // Another method
         // for(int i=0; i<TheIndianRestaurant.TheIndianRestaurantMenu.size(); i++){
@@ -106,7 +107,18 @@ public class Menu {
         // ₹%6.2f%n",foodItem.id,foodItem.name,foodItem.price);
         // }
 
-
+        // 
+        System.out.println("Follow the given format: {{ID,Qnt},{ID,Qnt}}");
+        System.out.print("Enter your order: ");
+        String order = sc.next();
+        OrderList orderList = new OrderList();
+        orderList.deserializeOrder(order);
+        // System.out.println(Arrays.toString(orderList.orderList.toArray()));
+        for (int i = 0; i < orderList.orderList.toArray().length; i++) {
+            OrderedFoodItems ofi = orderList.orderList.get(i);
+            System.out.println(ofi.id+" "+ofi.name+" "+ofi.price+" "+ofi.quantiity);
+        }
+        // Format output
 
     }
 }
