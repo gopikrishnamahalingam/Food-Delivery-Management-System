@@ -1,4 +1,6 @@
-package App;
+package App.OrderDetails;
+
+import App.Food.FoodItem;
 
 public class OrderedFoodItems {
     int id;

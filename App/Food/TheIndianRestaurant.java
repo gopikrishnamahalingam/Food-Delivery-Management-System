@@ -1,13 +1,13 @@
-package App;
+package App.Food;
 
 import java.util.ArrayList;
 
 public class TheIndianRestaurant {
     public static ArrayList<FoodItem> TheIndianRestaurantMenu = new ArrayList<>();
-    void addFoodItem(FoodItem foodItem){
+    public void addFoodItem(FoodItem foodItem){
         TheIndianRestaurantMenu.add(foodItem);
     }
-    void createPredefinedMenu(){
+    public void createPredefinedMenu(){
         TheIndianRestaurantMenu.add(new FoodItem(101, "Veg Burger", 99));
         TheIndianRestaurantMenu.add(new FoodItem(102, "Paneer Burger", 149));
         TheIndianRestaurantMenu.add(new FoodItem(103, "Margherita Pizza", 179));

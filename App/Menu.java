@@ -1,13 +1,17 @@
 package App;
 
-import java.util.Arrays;
 import java.util.Scanner;
 
 import App.CustomExceptions.CustomExceptions;
+import App.CustomExceptions.CustomExceptions.InvalidFoodItemException;
+import App.CustomExceptions.CustomExceptions.InvalidOrderFormatException;
 import App.CustomerLoginDetails.Customer;
 import App.CustomerLoginDetails.CustomerDTO;
+import App.Food.FoodItem;
+import App.Food.TheIndianRestaurant;
 import App.LoginPage.Login;
-import App.LoginPage.Validation;
+import App.OrderDetails.Order;
+import App.OrderDetails.OrderList;
 
 public class Menu {
     Login login = new Login();
@@ -49,7 +53,8 @@ public class Menu {
                     while (true) {
                         try {
                             System.out.print("Enter Username: ");
-                            username = sc.next().toLowerCase();
+                            username = sc.next().toLowerCase().trim();
+                            // "" is valid once!
                             if (!validation.validateUsername(username)) {
                                 throw customExceptions.new InvalidUsernameException("Username already taken");
                             } else {
@@ -97,8 +102,10 @@ public class Menu {
         System.out.printf("%-5s %-25s %-6s%n", "No.", "Food Item", "Price");
         TheIndianRestaurant theIndianRestaurant = new TheIndianRestaurant();
         theIndianRestaurant.createPredefinedMenu();
+        theIndianRestaurant.addFoodItem(new FoodItem(111,"Hot Chocolate",119));
+        // FoodItem foodItem
         TheIndianRestaurant.TheIndianRestaurantMenu.forEach(foodItem -> {
-            System.out.printf("%-5d %-25s %6s%n", foodItem.id, foodItem.name, "₹"+foodItem.price);
+            System.out.printf("%-5d %-25s %6s%n", foodItem.id, foodItem.name, "₹" + foodItem.price);
         });
         // Another method
         // for(int i=0; i<TheIndianRestaurant.TheIndianRestaurantMenu.size(); i++){
@@ -107,18 +114,24 @@ public class Menu {
         // ₹%6.2f%n",foodItem.id,foodItem.name,foodItem.price);
         // }
 
-        // 
-        System.out.println("Follow the given format: {{ID,Qnt},{ID,Qnt}}");
-        System.out.print("Enter your order: ");
-        String order = sc.next();
-        OrderList orderList = new OrderList();
-        orderList.deserializeOrder(order);
-        // System.out.println(Arrays.toString(orderList.orderList.toArray()));
-        for (int i = 0; i < orderList.orderList.toArray().length; i++) {
-            OrderedFoodItems ofi = orderList.orderList.get(i);
-            System.out.println(ofi.id+" "+ofi.name+" "+ofi.price+" "+ofi.quantiity);
+        //
+        while (true) {
+            System.out.println("\nFollow the given format: {{ID,Qnt},{ID,Qnt}}");
+            System.out.print("Enter your order: ");
+            String CustomerOrder = sc.next();
+            System.out.println();
+            try {
+                OrderList orderList = new OrderList();
+                orderList.deserializeOrder(CustomerOrder);
+                Order order = new Order();
+                order.displayOrder(orderList);
+                break;
+            } catch (InvalidFoodItemException ifie) {
+                System.out.println(ifie.getMessage());
+            } catch (InvalidOrderFormatException iofe) {
+                System.out.println(iofe.getMessage());
+            }
         }
-        // Format output
 
     }
 }

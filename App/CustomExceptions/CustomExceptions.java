@@ -27,4 +27,15 @@ public class CustomExceptions {
             super(message);
         }
     }
+
+    public class InvalidOrderFormatException extends Exception {
+        public InvalidOrderFormatException(String message) {
+            super(message);
+        }
+    }
+    public class InvalidFoodItemException extends Exception {
+        public InvalidFoodItemException(String message) {
+            super(message);
+        }
+    }
 }
