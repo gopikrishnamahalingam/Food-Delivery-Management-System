@@ -12,15 +12,18 @@ import App.Food.TheIndianRestaurant;
 import App.LoginPage.Login;
 import App.OrderDetails.Order;
 import App.OrderDetails.OrderList;
+import App.Database_FileHandling.CustomerDetails;
 
 public class Menu {
     Login login = new Login();
     Scanner sc = new Scanner(System.in);
     CustomExceptions customExceptions = new CustomExceptions();
+    CustomerDetails customerDetails = new CustomerDetails();
 
     Menu() {
-        // loginMenu();
-        foodMenu();
+        loginMenu();
+        // foodMenu();
+        // deliveryMenu("Gopi", 1);
     }
 
     void loginMenu() {
@@ -29,16 +32,18 @@ public class Menu {
             System.out.println("\n**** Welcome ****");
             System.out.print("New (N) or Existing (E) Customer: ");
             char choice = sc.next().toLowerCase().charAt(0);
-
+            Customer.customerList = customerDetails.deserialization();
+            Customer.refreshCredentials();
             try {
                 if (choice == 'e') {
                     System.out.println("\nNice to have you back!");
                     System.out.print("Enter Username: ");
-                    String username = sc.next();
+                    String username = sc.next().toLowerCase().trim();
                     System.out.print("Enter Password: ");
                     String password = sc.next();
                     if (login.correctCredentials(username, password)) {
                         System.out.println("Entering the app...");
+                        foodMenu(username);
                         break;
                     } else {
                         throw customExceptions.new InvalidCredentialsException("Invalid Username or Password");
@@ -46,8 +51,8 @@ public class Menu {
                 } else if (choice == 'n') {
                     System.out.println("\nEnter your details: ");
                     System.out.print("Enter name: ");
+                    sc.nextLine();
                     String name = sc.nextLine();
-                    sc.next();
                     String username, password;
                     Validation validation = new Validation();
                     while (true) {
@@ -96,13 +101,13 @@ public class Menu {
         }
     }
 
-    void foodMenu() {
+    void foodMenu(String username) {
         System.out.println("The Indian Restaurant ~~~~");
         System.out.println(" --------------- MENU --------------- ");
         System.out.printf("%-5s %-25s %-6s%n", "No.", "Food Item", "Price");
         TheIndianRestaurant theIndianRestaurant = new TheIndianRestaurant();
         theIndianRestaurant.createPredefinedMenu();
-        theIndianRestaurant.addFoodItem(new FoodItem(111,"Hot Chocolate",119));
+        theIndianRestaurant.addFoodItem(new FoodItem(111, "Hot Chocolate", 119));
         // FoodItem foodItem
         TheIndianRestaurant.TheIndianRestaurantMenu.forEach(foodItem -> {
             System.out.printf("%-5d %-25s %6s%n", foodItem.id, foodItem.name, "₹" + foodItem.price);
@@ -125,6 +130,8 @@ public class Menu {
                 orderList.deserializeOrder(CustomerOrder);
                 Order order = new Order();
                 order.displayOrder(orderList);
+                System.out.println();
+                // deliveryMenu(username, Order.orderCounter);
                 break;
             } catch (InvalidFoodItemException ifie) {
                 System.out.println(ifie.getMessage());
@@ -134,4 +141,6 @@ public class Menu {
         }
 
     }
+
+    
 }

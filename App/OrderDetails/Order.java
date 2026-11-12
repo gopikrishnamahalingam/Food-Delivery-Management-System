@@ -1,10 +1,11 @@
 package App.OrderDetails;
 
 public class Order {
-    private static int orderCounter = 0;
+    public static int orderCounter = 0;
     public Order(){
         orderCounter++;
     }
+    // No Order is stored
     public void displayOrder(OrderList orderList){
         System.out.println("----------------- Order Details --------------------- ");
         System.out.println("Order No.: "+orderCounter);
