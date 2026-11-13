@@ -12,7 +12,9 @@ import App.Food.TheIndianRestaurant;
 import App.LoginPage.Login;
 import App.OrderDetails.Order;
 import App.OrderDetails.OrderList;
+import App.OrderDetails.OrderRecords;
 import App.Database_FileHandling.CustomerDetails;
+import App.Database_FileHandling.OrderDetails;
 
 public class Menu {
     Login login = new Login();
@@ -21,9 +23,12 @@ public class Menu {
     CustomerDetails customerDetails = new CustomerDetails();
 
     Menu() {
-        loginMenu();
+        // loginMenu();
+        show();
+        // String Username = loginMenu();
         // foodMenu();
         // deliveryMenu("Gopi", 1);
+        // TODO: ADD options to place order, view past orders, profile -> profile can be changed
     }
 
     void loginMenu() {
@@ -34,6 +39,7 @@ public class Menu {
             char choice = sc.next().toLowerCase().charAt(0);
             Customer.customerList = customerDetails.deserialization();
             Customer.refreshCredentials();
+            // TODO: Hide Password?
             try {
                 if (choice == 'e') {
                     System.out.println("\nNice to have you back!");
@@ -44,6 +50,7 @@ public class Menu {
                     if (login.correctCredentials(username, password)) {
                         System.out.println("Entering the app...");
                         foodMenu(username);
+                        // return username;
                         break;
                     } else {
                         throw customExceptions.new InvalidCredentialsException("Invalid Username or Password");
@@ -59,7 +66,7 @@ public class Menu {
                         try {
                             System.out.print("Enter Username: ");
                             username = sc.next().toLowerCase().trim();
-                            // "" is valid once!
+                            // TODO: "" is valid once!
                             if (!validation.validateUsername(username)) {
                                 throw customExceptions.new InvalidUsernameException("Username already taken");
                             } else {
@@ -76,7 +83,6 @@ public class Menu {
                             if (validation.validatePasswordLength(password)) {
                                 throw customExceptions.new InvalidLengthException("Password length must be atleast 8");
                             } else if (!validation.validatePassword(password)) {
-                                // System.out.println(password);
                                 throw customExceptions.new InvalidPasswordException(
                                         "Password must contain a number, an uppercase and a lowercase alphabet");
                             }
@@ -91,7 +97,6 @@ public class Menu {
                     Customer customer = new Customer(customerdto);
                     Customer.add(customer);
                     System.out.println("Added succesfully");
-                    // Return
                 } else {
                     System.out.println("Enter a valid operation!");
                 }
@@ -108,7 +113,6 @@ public class Menu {
         TheIndianRestaurant theIndianRestaurant = new TheIndianRestaurant();
         theIndianRestaurant.createPredefinedMenu();
         theIndianRestaurant.addFoodItem(new FoodItem(111, "Hot Chocolate", 119));
-        // FoodItem foodItem
         TheIndianRestaurant.TheIndianRestaurantMenu.forEach(foodItem -> {
             System.out.printf("%-5d %-25s %6s%n", foodItem.id, foodItem.name, "₹" + foodItem.price);
         });
@@ -126,12 +130,17 @@ public class Menu {
             String CustomerOrder = sc.next();
             System.out.println();
             try {
+                Order.orderRecords = new OrderDetails().deserialize();
                 OrderList orderList = new OrderList();
                 orderList.deserializeOrder(CustomerOrder);
                 Order order = new Order();
+                Customer customer = Customer.getCustomerByUsername(username);
+                order.CreateOrderRecord(customer.getCustomerId(), orderList);
+                order.storeOrderRecord();
                 order.displayOrder(orderList);
                 System.out.println();
                 // deliveryMenu(username, Order.orderCounter);
+                //TODO: Store Order
                 break;
             } catch (InvalidFoodItemException ifie) {
                 System.out.println(ifie.getMessage());
@@ -142,5 +151,12 @@ public class Menu {
 
     }
 
-    
+    // void show(){
+    //     Order o =new Order();
+    //     Order.orderRecords = new OrderDetails().deserialize();
+    //     for(OrderRecords or :Order.orderRecords){
+    //         o.displayOrder(or.orderList);
+    //         // TODO: ID's should be in stored
+    //     }
+    // }
 }
