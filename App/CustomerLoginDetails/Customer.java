@@ -14,7 +14,7 @@ public class Customer implements Serializable {
     private String username;
     private String password;
     private String address = null;
-
+    // TODO: It should be private too
     public static LinkedList<Customer> customerList = new LinkedList<>();
 
     public Customer(CustomerDTO customer){

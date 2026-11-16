@@ -9,11 +9,14 @@ import App.CustomerLoginDetails.Customer;
 import App.CustomerLoginDetails.CustomerDTO;
 import App.Food.FoodItem;
 import App.Food.TheIndianRestaurant;
+import App.GraphNetwork.Dijkstra;
+import App.GraphNetwork.Network;
 import App.LoginPage.Login;
 import App.OrderDetails.Order;
 import App.OrderDetails.OrderList;
 import App.OrderDetails.OrderRecords;
 import App.Database_FileHandling.CustomerDetails;
+import App.Database_FileHandling.NetworkDetails;
 import App.Database_FileHandling.OrderDetails;
 
 public class Menu {
@@ -23,12 +26,13 @@ public class Menu {
     CustomerDetails customerDetails = new CustomerDetails();
 
     Menu() {
-        // loginMenu();
-        show();
+        loginMenu();
+        // show();
         // String Username = loginMenu();
         // foodMenu();
-        // deliveryMenu("Gopi", 1);
-        // TODO: ADD options to place order, view past orders, profile -> profile can be changed
+        // deliveryMenu("khushleen", 1);
+        // TODO: ADD options to place order, view past orders, profile -> profile can be
+        // changed
     }
 
     void loginMenu() {
@@ -128,6 +132,7 @@ public class Menu {
             System.out.println("\nFollow the given format: {{ID,Qnt},{ID,Qnt}}");
             System.out.print("Enter your order: ");
             String CustomerOrder = sc.next();
+            sc.nextLine();
             System.out.println();
             try {
                 Order.orderRecords = new OrderDetails().deserialize();
@@ -139,8 +144,8 @@ public class Menu {
                 order.storeOrderRecord();
                 order.displayOrder(orderList);
                 System.out.println();
-                // deliveryMenu(username, Order.orderCounter);
-                //TODO: Store Order
+                deliveryMenu(username, Order.orderCounter);
+                // TODO: Store Order
                 break;
             } catch (InvalidFoodItemException ifie) {
                 System.out.println(ifie.getMessage());
@@ -151,12 +156,71 @@ public class Menu {
 
     }
 
-    // void show(){
-    //     Order o =new Order();
-    //     Order.orderRecords = new OrderDetails().deserialize();
-    //     for(OrderRecords or :Order.orderRecords){
-    //         o.displayOrder(or.orderList);
-    //         // TODO: ID's should be in stored
-    //     }
+    void deliveryMenu(String username, int orderId) {
+        // TODO remove this
+        Customer.customerList = customerDetails.deserialization();
+
+        NetworkDetails networkDetails = new NetworkDetails();
+        Network.network = networkDetails.deserialization();
+        System.out.println("Deliverying Details: ");
+        Customer customer = Customer.getCustomerByUsername(username);
+        System.out.println("\nCustomer Name: " + customer.getCustomerName());
+        // String n = null;
+        if (customer.getCustomerAddress() == null || customer.getCustomerAddress() == "") {
+            System.out.println("No stored address");
+            System.out.println("Add address to proceed!");
+            Network network = new Network();
+            network.displayNode();
+            // sc.nextLine();
+            System.out.println("\nEnter Address to deliver: ");
+            String address = sc.nextLine().trim().toLowerCase();
+            // sc.next();
+            if (address.equals("other")) {
+                // sc.next();
+                System.out.print("Place: ");
+                String newPlace = sc.nextLine();
+                // sc.next();
+                System.out.print("Nearest place: ");
+                String adjacentPlace = sc.nextLine();
+                // sc.next();
+                System.out.println("Time taken from Nearest place (in mins): ");
+                int time = sc.nextInt();
+                network.addRoute(newPlace, adjacentPlace, time);
+                networkDetails.serialization(Network.network);
+                customer.addAddress(newPlace);
+            }
+            else{
+                customer.addAddress(address);
+            }
+            System.out.println("Added Successfully!");
+            new CustomerDetails().serialization(Customer.customerList);
+
+            // TODO: Line change like input through js
+        }
+        System.out.println("Deliverying to: " + customer.getCustomerAddress());
+        // try{
+        // TODO: Static Linkedlist and all try multiple times
+        // TODO: Time for food making
+            System.out.println("Estimated Time: "+ (40+new Dijkstra().shortestTime(Network.network,"hotel", customer.getCustomerAddress()))+"mins");
+            System.out.println("Time Distribution: "+"Preparation: 40mins  Delivery: "+new Dijkstra().shortestTime(Network.network,"hotel", customer.getCustomerAddress())+"mins");
+        // }catch(Exception e){
+        //     System.out.println(e.getMessage());
+        // }
+        // TODO: Add option to change delivery address
+
+    }
+
+    void show(){
+        Network.network = new NetworkDetails().deserialization();
+        Network n = new Network();
+        n.displayNode();
+        System.out.println(new Dijkstra().shortestTime(Network.network, "hotel", "nerul"));
+    // Order o =new Order();
+    // Order.orderRecords = new OrderDetails().deserialize();
+    // for(OrderRecords or :Order.orderRecords){
+    // o.displayOrder(or.orderList);
+    // // TODO: ID's should be in stored
     // }
+
+    }
 }
