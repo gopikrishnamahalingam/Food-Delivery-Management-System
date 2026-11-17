@@ -5,12 +5,13 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 import App.Database_FileHandling.OrderDetails;
-
+// Contains Order methods and count
 public class Order{
     public static int orderCounter = 0;
     public Order(){
         orderCounter++;
     }
+    // Create Order records
     public static LinkedList<OrderRecords> orderRecords = new LinkedList<>();
     public void CreateOrderRecord(int customerId, OrderList orderList){
         orderRecords.add(new OrderRecords(customerId, orderCounter, orderList.CustomerOrderList));

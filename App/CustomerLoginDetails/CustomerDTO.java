@@ -1,5 +1,5 @@
 package App.CustomerLoginDetails;
-
+// CustomerDTO object to prevent unwanted access to Customer Object
 public class CustomerDTO {
     String name;
     String username;

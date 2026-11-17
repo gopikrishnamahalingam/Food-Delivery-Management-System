@@ -1,5 +1,5 @@
 package App.CustomExceptions;
-
+// Class Comprising of custom exceptions
 public class CustomExceptions {
 
     // Collection of Custom Exceptions

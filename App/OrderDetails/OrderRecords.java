@@ -2,7 +2,7 @@ package App.OrderDetails;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-
+// Represents One Complete Order
 public class OrderRecords implements Serializable{
     private final static long serialVersionUID = 2L;
     int customerId;

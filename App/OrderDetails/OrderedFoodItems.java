@@ -3,7 +3,7 @@ package App.OrderDetails;
 import java.io.Serializable;
 
 import App.Food.FoodItem;
-
+// Represents one ordered food item
 public class OrderedFoodItems implements Serializable{
     private final static long serialVersionUID = 3L;
     int id;

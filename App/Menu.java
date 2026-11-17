@@ -35,6 +35,7 @@ public class Menu {
         // changed
     }
 
+    // Shows the login menu
     void loginMenu() {
         while (true) {
 
@@ -45,6 +46,7 @@ public class Menu {
             Customer.refreshCredentials();
             // TODO: Hide Password?
             try {
+                // Existing Customer
                 if (choice == 'e') {
                     System.out.println("\nNice to have you back!");
                     System.out.print("Enter Username: ");
@@ -60,6 +62,7 @@ public class Menu {
                         throw customExceptions.new InvalidCredentialsException("Invalid Username or Password");
                     }
                 } else if (choice == 'n') {
+                    // New Customer
                     System.out.println("\nEnter your details: ");
                     System.out.print("Enter name: ");
                     sc.nextLine();
@@ -109,7 +112,7 @@ public class Menu {
             }
         }
     }
-
+    // shows food menu
     void foodMenu(String username) {
         System.out.println("The Indian Restaurant ~~~~");
         System.out.println(" --------------- MENU --------------- ");
@@ -128,6 +131,8 @@ public class Menu {
         // }
 
         //
+
+        // takes customer order
         while (true) {
             System.out.println("\nFollow the given format: {{ID,Qnt},{ID,Qnt}}");
             System.out.print("Enter your order: ");
@@ -156,6 +161,7 @@ public class Menu {
 
     }
 
+    // Show deleivery details
     void deliveryMenu(String username, int orderId) {
         // TODO remove this
         Customer.customerList = customerDetails.deserialization();
@@ -210,6 +216,7 @@ public class Menu {
 
     }
 
+    // Testing Network
     void show(){
         Network.network = new NetworkDetails().deserialization();
         Network n = new Network();

@@ -6,6 +6,7 @@ import java.util.LinkedList;
 import App.Database_FileHandling.CustomerDetails;
 import App.LoginPage.Login;
 
+// Custom object representing Customer 
 public class Customer implements Serializable {
     private static final long serialVersionUID = 1L;
     private static int customerCounter = 1;
@@ -15,6 +16,8 @@ public class Customer implements Serializable {
     private String password;
     private String address = null;
     // TODO: It should be private too
+
+    // Stores Customer Data
     public static LinkedList<Customer> customerList = new LinkedList<>();
 
     public Customer(CustomerDTO customer){

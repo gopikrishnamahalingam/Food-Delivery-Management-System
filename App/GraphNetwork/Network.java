@@ -3,7 +3,7 @@ package App.GraphNetwork;
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
-
+// Stores the address in graphical manner (network)
 public class Network implements Serializable{
     private final static long serialVersionUID = 4L;
     public static HashMap<String, HashMap<String,Integer>> network = new HashMap<>();

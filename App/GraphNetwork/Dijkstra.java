@@ -13,7 +13,7 @@ class Node {
         this.time = time;
     }
 }
-
+// Contains Algorithm to find the shortest path between points
 public class Dijkstra {
     public int shortestTime(HashMap<String, HashMap<String, Integer>> network, String source, String destination){
         if (!(network.containsKey(source) && network.containsKey(destination))) {

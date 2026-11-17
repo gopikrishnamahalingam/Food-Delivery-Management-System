@@ -4,7 +4,7 @@ import java.util.HashMap;
 
 import App.CustomExceptions.CustomExceptions;
 import App.LoginPage.Login;
-
+// Contains various kinds of validation methods
 public class Validation {
     CustomExceptions customExceptions = new CustomExceptions();
     public boolean validateUsername(String username){

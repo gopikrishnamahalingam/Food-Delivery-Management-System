@@ -5,7 +5,7 @@ import java.io.ObjectOutputStream;
 import java.util.LinkedList;
 import java.io.IOException;
 import java.io.ObjectInputStream;
-
+// Class responsible for storing CustomerList (FileHandling)
 import App.CustomerLoginDetails.Customer;
 public class CustomerDetails{
     public void serialization(LinkedList<Customer> customerList){

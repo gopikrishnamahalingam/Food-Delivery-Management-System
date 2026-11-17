@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.HashMap;
+// Class responsible for storing Network (Address paths) (FileHandling)
 
 public class NetworkDetails {
     public void serialization(HashMap<String, HashMap<String,Integer>> network){

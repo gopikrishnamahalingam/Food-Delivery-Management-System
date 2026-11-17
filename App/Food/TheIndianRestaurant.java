@@ -1,7 +1,7 @@
 package App.Food;
 
 import java.util.ArrayList;
-
+// Represents a hotel named "TheIndianRestaurant"
 public class TheIndianRestaurant {
     public static ArrayList<FoodItem> TheIndianRestaurantMenu = new ArrayList<>();
     public void addFoodItem(FoodItem foodItem){

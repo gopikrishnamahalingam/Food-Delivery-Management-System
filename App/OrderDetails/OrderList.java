@@ -7,12 +7,12 @@ import App.CustomExceptions.CustomExceptions;
 import App.Food.FoodItem;
 import App.Food.TheIndianRestaurant;
 
-
+// Stores Ordered food item after deserialising order (user's order)
 public class OrderList {
     // void createIntoOrder(String s) {
 
     // }
-
+    // Stores the ordered food items in a list
     public ArrayList<OrderedFoodItems> CustomerOrderList = new ArrayList<>();
 
     public void deserializeOrder(String order)

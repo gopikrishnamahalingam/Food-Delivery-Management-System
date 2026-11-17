@@ -1,5 +1,5 @@
 package App.Food;
-
+// Custom Object representing a food item
 public class FoodItem {
     public int id;
     public String name;
