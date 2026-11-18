@@ -38,4 +38,14 @@ public class CustomExceptions {
             super(message);
         }
     }
+    public class NullUsernameException extends Exception {
+        public NullUsernameException(String message) {
+            super(message);
+        }
+    }
+    public class UnwantedSpacesException extends Exception {
+        public UnwantedSpacesException(String message) {
+            super(message);
+        }
+    }
 }

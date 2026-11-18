@@ -72,15 +72,28 @@ public class Menu {
                     while (true) {
                         try {
                             System.out.print("Enter Username: ");
-                            username = sc.next().toLowerCase().trim();
-                            // TODO: "" is valid once!
+                            username = sc.nextLine().toLowerCase().trim();
                             if (!validation.validateUsername(username)) {
                                 throw customExceptions.new InvalidUsernameException("Username already taken");
-                            } else {
+                            }
+                            else if(validation.checkNullValue(username)){
+                                throw customExceptions.new NullUsernameException("Username cannot be null");
+                            } 
+                            else if(validation.checkSpaces(username)){
+                                throw customExceptions.new UnwantedSpacesException("Username cannot contain spaces");
+                            }
+                            else {
                                 break;
                             }
-                        } catch (CustomExceptions.InvalidUsernameException iue) {
+                        } 
+                        catch (CustomExceptions.InvalidUsernameException iue) {
                             System.out.println(iue.getLocalizedMessage());
+                        }
+                        catch (CustomExceptions.NullUsernameException nue) {
+                            System.out.println(nue.getLocalizedMessage());
+                        }
+                        catch (CustomExceptions.UnwantedSpacesException use) {
+                            System.out.println(use.getLocalizedMessage());
                         }
                     }
                     while (true) {

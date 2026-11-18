@@ -10,8 +10,14 @@ public class Validation {
     public boolean validateUsername(String username){
         return (Login.credentials.get(username) == null);
     }
+    public boolean checkNullValue(String username){
+        return (username.equals(""));
+    }
     public boolean validatePasswordLength(String password){
         return (password.length() < 8);
+    }
+    public boolean checkSpaces(String username){
+        return (username.contains(" "));
     }
     public boolean validatePassword(String password){
         boolean isNumber = false, isLowerLetter = false, isUpperLetter = false;
